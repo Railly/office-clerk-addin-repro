@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Office Clerk Add-in Repro</title>
+    <script>
+      window.addEventListener("error", (event) => {
+        const target = document.getElementById("fatal") || document.body.appendChild(document.createElement("pre"));
+        target.id = "fatal";
+        target.textContent = `${event.message}\n${event.filename}:${event.lineno}:${event.colno}`;
+      });
+      window.addEventListener("unhandledrejection", (event) => {
+        const target = document.getElementById("fatal") || document.body.appendChild(document.createElement("pre"));
+        target.id = "fatal";
+        target.textContent = String(event.reason?.stack || event.reason);
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

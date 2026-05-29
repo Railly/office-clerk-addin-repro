@@ -1,0 +1,40 @@
+{
+  "name": "office-clerk-addin-repro",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost",
+    "preview": "vite preview --host localhost",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --environment jsdom",
+    "validate:manifest": "office-addin-manifest validate manifest.xml",
+    "certs": "office-addin-dev-certs install --days 30",
+    "certs:verify": "office-addin-dev-certs verify",
+    "copy-manifest:excel": "bun scripts/copy-manifest.mjs excel",
+    "copy-manifest:powerpoint": "bun scripts/copy-manifest.mjs powerpoint",
+    "sideload:excel": "bun run copy-manifest:excel && open -a \"Microsoft Excel\"",
+    "sideload:powerpoint": "bun run copy-manifest:powerpoint && open -a \"Microsoft PowerPoint\""
+  },
+  "dependencies": {
+    "@clerk/clerk-js": "^6.13.0",
+    "@clerk/react": "^6.7.2",
+    "@clerk/ui": "1.14.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.24",
+    "@types/office-js": "^1.0.533",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.0",
+    "jsdom": "^26.1.0",
+    "office-addin-dev-certs": "^2.0.9",
+    "office-addin-manifest": "^2.1.5",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
